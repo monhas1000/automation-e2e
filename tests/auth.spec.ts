@@ -1,5 +1,5 @@
 import { test, expect } from '../src/fixtures/saucedemo-fixtures';
-import { TestUsers, ErrorMessages, URLs, URLPatterns } from '../src/data/general-data';
+import { TestUsers, ErrorMessages, URLPatterns } from '../src/data/general-data';
 
 test.describe('Authentication Tests', () => {
   test.beforeEach(async ({ loginPage }) => {
