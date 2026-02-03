@@ -1,0 +1,29 @@
+{
+  "name": "saucedemo-automation",
+  "version": "1.0.0",
+  "description": "Playwright Test Automation Framework for SauceDemo E-commerce Website",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:chromium": "npx playwright test --project=chromium",
+    "test:firefox": "npx playwright test --project=firefox",
+    "test:webkit": "npx playwright test --project=webkit",
+    "test:auth": "npx playwright test tests/auth.spec.ts",
+    "test:products": "npx playwright test tests/products.spec.ts",
+    "test:cart": "npx playwright test tests/cart.spec.ts",
+    "test:checkout": "npx playwright test tests/checkout.spec.ts",
+    "test:menu": "npx playwright test tests/burger-menu.spec.ts",
+    "test:debug": "npx playwright test --debug",
+    "report": "npx playwright show-report",
+    "clean": "rimraf playwright-report test-results"
+  },
+  "keywords": ["playwright", "automation", "testing", "e2e", "saucedemo"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.58.1",
+    "@types/node": "^25.2.0",
+    "rimraf": "^5.0.5"
+  }
+}

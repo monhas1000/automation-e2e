@@ -1,0 +1,66 @@
+name: SauceDemo E2E Tests
+on:
+  workflow_dispatch:
+    inputs:
+      tag_run:
+        description: 'Run tests with tag'
+        required: true
+        default: '@regression'
+        type: choice
+        options:
+          - '@smoke'
+          - '@regression'
+          - '@login'
+          - '@cart'
+          - '@checkout'
+          - '@products'
+          - '@menu'
+      browser:
+        description: 'Browser/project to run tests on'
+        required: true
+        default: 'chromium'
+        type: choice
+        options:
+          - 'chromium'
+          - 'firefox'
+          - 'webkit'
+run-name: SauceDemo E2E Tests - ${{ github.event.inputs.tag_run }}
+jobs:
+  e2e:
+    name: Run ${{ github.event.inputs.tag_run }} Tests
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright Browsers
+        run: npx playwright install --with-deps ${{ github.event.inputs.browser }}
+      - name: Run Playwright tests
+        run: |
+          if [ "${{ github.event.inputs.tag_run }}" = "@regression" ]; then
+            npx playwright test --project=${{ github.event.inputs.browser }}
+          else
+            npx playwright test --project=${{ github.event.inputs.browser }} --grep "${{ github.event.inputs.tag_run }}"
+          fi
+      - name: Upload HTML Report
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-${{ github.event.inputs.browser }}-${{ github.event.inputs.tag_run }}
+          path: playwright-report/
+          retention-days: 30
+
+      - name: Upload Test Results
+        uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: test-results-${{ github.event.inputs.browser }}-${{ github.event.inputs.tag_run }}
+          path: test-results/
+          retention-days: 30
