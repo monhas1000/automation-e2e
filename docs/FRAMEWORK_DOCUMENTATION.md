@@ -168,7 +168,7 @@ Test data is centralized in `src/data/general-data.ts`:
 
 | Data Category | Purpose |
 |---------------|---------|
-| `TestUsers` | User credentials for different test scenarios |
+| `UserInfo` | User credentials for different test scenarios |
 | `CheckoutData` | Customer information for checkout tests |
 | `Products` | Product details (name, price, description) |
 | `ErrorMessages` | Expected error message strings |

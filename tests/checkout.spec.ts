@@ -1,11 +1,11 @@
 import { test, expect } from '../src/fixtures/saucedemo-fixtures';
-import { TestUsers, Products, CheckoutData, ErrorMessages, PageTitles, URLPatterns } from '../src/data/general-data';
+import { UserInfo, Products, CheckoutData, ErrorMessages, PageTitles, URLPatterns } from '../src/data/general-data';
 import { parsePrice } from '../src/utils/helpers';
 
 test.describe('Checkout Tests', () => {
   test.beforeEach(async ({ loginPage, productsPage, page }) => {
     await loginPage.goto();
-    await loginPage.login(TestUsers.standardUser.username, TestUsers.standardUser.password);
+    await loginPage.login(UserInfo.standardUser.username, UserInfo.standardUser.password);
     await page.waitForURL(URLPatterns.inventory);
     await productsPage.addProductToCartByName(Products.backpack.name);
     await productsPage.goToCart();

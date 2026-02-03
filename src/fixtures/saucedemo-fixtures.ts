@@ -1,6 +1,6 @@
 import { test as base, Page } from '@playwright/test';
 import { LoginPage, ProductsPage, CartPage, CheckoutStepOnePage, CheckoutStepTwoPage, CheckoutCompletePage, BurgerMenu, ProductDetailPage } from '../pages/PageExports';
-import { TestUsers } from '../data/general-data';
+import { UserInfo } from '../data/general-data';
 
 type SaucedemoFixtures = {
   loginPage: LoginPage;
@@ -58,7 +58,7 @@ export const test = base.extend<SaucedemoFixtures>({
   authenticatedPage: async ({ page }, use) => {
     const loginPage = new LoginPage(page);
     await loginPage.goto();
-    await loginPage.login(TestUsers.standardUser.username, TestUsers.standardUser.password);
+    await loginPage.login(UserInfo.standardUser.username, UserInfo.standardUser.password);
     await page.waitForURL('**/inventory.html');
     await use(page);
   },

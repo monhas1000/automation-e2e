@@ -18,7 +18,13 @@
     "report": "npx playwright show-report",
     "clean": "rimraf playwright-report test-results"
   },
-  "keywords": ["playwright", "automation", "testing", "e2e", "saucedemo"],
+  "keywords": [
+    "playwright",
+    "automation",
+    "testing",
+    "e2e",
+    "saucedemo"
+  ],
   "author": "",
   "license": "ISC",
   "devDependencies": {

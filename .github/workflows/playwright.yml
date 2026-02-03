@@ -1,9 +1,9 @@
-name: SauceDemo E2E Tests
+name: SauceDemo E2E
 on:
   workflow_dispatch:
     inputs:
       tag_run:
-        description: 'Run tests with tag'
+        description: 'Run tests with Tag'
         required: true
         default: '@regression'
         type: choice
@@ -16,7 +16,7 @@ on:
           - '@products'
           - '@menu'
       browser:
-        description: 'Browser/project to run tests on'
+        description: 'Browser to run tests on'
         required: true
         default: 'chromium'
         type: choice

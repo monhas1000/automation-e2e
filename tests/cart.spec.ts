@@ -1,10 +1,10 @@
 import { test, expect } from '../src/fixtures/saucedemo-fixtures';
-import { TestUsers, Products, PageTitles, URLPatterns } from '../src/data/general-data';
+import { UserInfo, Products, PageTitles, URLPatterns } from '../src/data/general-data';
 
 test.describe('Cart Tests', () => {
   test.beforeEach(async ({ loginPage, page }) => {
     await loginPage.goto();
-    await loginPage.login(TestUsers.standardUser.username, TestUsers.standardUser.password);
+    await loginPage.login(UserInfo.standardUser.username, UserInfo.standardUser.password);
     await page.waitForURL(URLPatterns.inventory);
   });
 

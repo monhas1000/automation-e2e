@@ -1,7 +1,7 @@
 
-export const usersPassword = process.env.USER_PASSWORD;
+export const usersPassword = process.env.USER_PASSWORD || "";
 
-export const TestUsers = {
+export const UserInfo = {
   standardUser: {
     username: 'standard_user',
     password: usersPassword,
