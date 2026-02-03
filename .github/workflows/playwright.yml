@@ -43,6 +43,8 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps ${{ github.event.inputs.browser }}
       - name: Run Playwright tests
+        env:
+          USER_PASSWORD: ${{ secrets.USER_PASSWORD }}
         run: |
           if [ "${{ github.event.inputs.tag_run }}" = "@regression" ]; then
             npx playwright test --project=${{ github.event.inputs.browser }}

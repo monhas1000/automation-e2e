@@ -1,5 +1,6 @@
 
-export const usersPassword = "secret_sauce";
+export const usersPassword = process.env.USER_PASSWORD;
+
 export const TestUsers = {
   standardUser: {
     username: 'standard_user',
